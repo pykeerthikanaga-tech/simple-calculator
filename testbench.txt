@@ -1,0 +1,90 @@
+```verilog id="z2rygq"
+`timescale 1ns/1ps
+
+// Testbench for Simple Calculator
+
+module calculator_tb;
+
+    reg [3:0] A;
+    reg [3:0] B;
+    reg [1:0] Op;
+
+    wire [7:0] Result;
+    wire Error;
+
+    // Instantiate calculator
+    calculator uut (
+        .A(A),
+        .B(B),
+        .Op(Op),
+        .Result(Result),
+        .Error(Error)
+    );
+
+    initial begin
+
+        $display(" A    B    Op | Result   Error");
+        $display("------------------------------");
+
+        // Addition: 5 + 3 = 8
+        A = 4'd5;
+        B = 4'd3;
+        Op = 2'b00;
+        #10;
+        $display("%d    %d    %b |   %d       %b",
+                 A, B, Op, Result, Error);
+
+        // Subtraction: 9 - 4 = 5
+        A = 4'd9;
+        B = 4'd4;
+        Op = 2'b01;
+        #10;
+        $display("%d    %d    %b |   %d       %b",
+                 A, B, Op, Result, Error);
+
+        // Multiplication: 6 * 3 = 18
+        A = 4'd6;
+        B = 4'd3;
+        Op = 2'b10;
+        #10;
+        $display("%d    %d    %b |   %d       %b",
+                 A, B, Op, Result, Error);
+
+        // Division: 12 / 3 = 4
+        A = 4'd12;
+        B = 4'd3;
+        Op = 2'b11;
+        #10;
+        $display("%d    %d    %b |   %d       %b",
+                 A, B, Op, Result, Error);
+
+        // Addition: 15 + 1 = 16
+        A = 4'd15;
+        B = 4'd1;
+        Op = 2'b00;
+        #10;
+        $display("%d    %d    %b |   %d       %b",
+                 A, B, Op, Result, Error);
+
+        // Multiplication: 15 * 15 = 225
+        A = 4'd15;
+        B = 4'd15;
+        Op = 2'b10;
+        #10;
+        $display("%d    %d    %b |   %d       %b",
+                 A, B, Op, Result, Error);
+
+        // Division by zero
+        A = 4'd10;
+        B = 4'd0;
+        Op = 2'b11;
+        #10;
+        $display("%d    %d    %b |   %d       %b",
+                 A, B, Op, Result, Error);
+
+        $finish;
+
+    end
+
+endmodule
+```

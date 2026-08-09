@@ -1,0 +1,26 @@
+```text id="x0a6jt"
+ A    B    Op | Result   Error
+------------------------------
+ 5    3    00 |     8       0
+ 9    4    01 |     5       0
+ 6    3    10 |    18       0
+12    3    11 |     4       0
+15    1    00 |    16       0
+15   15    10 |   225       0
+10    0    11 |     0       1
+```
+
+## Result Verification
+
+|  A |  B | Op | Operation      | Expected Result | Error |
+| -: | -: | -- | -------------- | --------------: | ----: |
+|  5 |  3 | 00 | Addition       |               8 |     0 |
+|  9 |  4 | 01 | Subtraction    |               5 |     0 |
+|  6 |  3 | 10 | Multiplication |              18 |     0 |
+| 12 |  3 | 11 | Division       |               4 |     0 |
+| 15 |  1 | 00 | Addition       |              16 |     0 |
+| 15 | 15 | 10 | Multiplication |             225 |     0 |
+| 10 |  0 | 11 | Division       |               0 |     1 |
+
+```id="frz2nt"
+```
